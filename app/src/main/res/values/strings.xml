@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Cuentas Claras</string>
+    <string name="nav_dashboard">Panel</string>
+    <string name="nav_transactions">Movimientos</string>
+    <string name="nav_analytics">Reportes</string>
+    <string name="nav_categories">Presupuestos</string>
+    <string name="nav_accounts">Cuentas</string>
+    <string name="sign_in_google">Continuar con Google</string>
+    <string name="auth_subtitle">Controla tus gastos diarios, presupuestos mensuales y cuentas bancarias con sincronización en tiempo real.</string>
+    <string name="biometric_prompt_title">Desbloquear Cuentas Claras</string>
+    <string name="biometric_prompt_subtitle">Verifica tu identidad para acceder a tu información financiera</string>
+    <string name="notification_channel_budgets">Alertas de presupuesto</string>
+    <string name="notification_channel_reminders">Recordatorios de pago y ahorro</string>
+    <string name="bank_notification_service_label">Sincronización bancaria Cuentas Claras</string>
+</resources>

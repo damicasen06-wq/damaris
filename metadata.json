@@ -1,0 +1,6 @@
+{
+  "name": "Cuentas Claras",
+  "description": "Control de gastos diarios, ingresos, presupuestos mensuales, reportes gráficos y exportación PDF con sincronización en la nube.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

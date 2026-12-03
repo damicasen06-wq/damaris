@@ -1,0 +1,338 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User financial profile preferences and monthly savings goal",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in dashboard"
+        },
+        "currencyCode": {
+          "type": "string",
+          "description": "ISO currency code (e.g. USD, EUR, MXN)"
+        },
+        "monthlySavingsGoal": {
+          "type": "number",
+          "description": "Target monthly savings amount"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "currencyCode",
+        "monthlySavingsGoal",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BankAccount": {
+      "title": "BankAccount",
+      "description": "Bank account, debit/credit card, or cash wallet with synced balance",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Account display name"
+        },
+        "institution": {
+          "type": "string",
+          "description": "Bank or institution name"
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["CHECKING", "SAVINGS", "CREDIT", "CASH"],
+          "description": "Type of financial account"
+        },
+        "lastFour": {
+          "type": "string",
+          "description": "Optional last 4 digits of card or account"
+        },
+        "balance": {
+          "type": "number",
+          "description": "Current balance updated atomically with transactions"
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Hex color token for UI card"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "institution",
+        "accountType",
+        "lastFour",
+        "balance",
+        "colorHex",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExpenseCategory": {
+      "title": "ExpenseCategory",
+      "description": "Customizable expense or income category with optional monthly budget limit",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Category label"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["EXPENSE", "INCOME"],
+          "description": "Whether category tracks expenses or income/transfers"
+        },
+        "iconKey": {
+          "type": "string",
+          "description": "Icon identifier mapped to Material Icons"
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Hex color for charts and badges"
+        },
+        "monthlyBudget": {
+          "type": "number",
+          "description": "Monthly spending cap (0 means unlimited)"
+        },
+        "systemDefault": {
+          "type": "boolean",
+          "description": "Whether seeded as a starter category"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "kind",
+        "iconKey",
+        "colorHex",
+        "monthlyBudget",
+        "systemDefault",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TransactionRecord": {
+      "title": "TransactionRecord",
+      "description": "Daily expense, incoming transfer/income, or account-to-account transfer",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short description or merchant"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive transaction amount"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["EXPENSE", "INCOME", "TRANSFER"],
+          "description": "Transaction direction"
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Associated category document ID"
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "Denormalized category name"
+        },
+        "accountId": {
+          "type": "string",
+          "description": "Primary or source bank account ID"
+        },
+        "accountName": {
+          "type": "string",
+          "description": "Denormalized primary account name"
+        },
+        "destinationAccountId": {
+          "type": "string",
+          "description": "Optional destination account ID for internal transfers"
+        },
+        "destinationAccountName": {
+          "type": "string",
+          "description": "Optional destination account name"
+        },
+        "counterparty": {
+          "type": "string",
+          "description": "Optional sender or recipient name (who deposited or received funds)"
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional user notes"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["MANUAL", "BANK_CSV_IMPORT", "BANK_NOTIFICATION"],
+          "description": "Origin of transaction record"
+        },
+        "occurredAtMillis": {
+          "type": "integer",
+          "description": "UTC epoch millis when transaction occurred"
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "YYYY-MM grouping key"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "amount",
+        "type",
+        "categoryId",
+        "categoryName",
+        "accountId",
+        "accountName",
+        "note",
+        "source",
+        "occurredAtMillis",
+        "monthKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentReminder": {
+      "title": "PaymentReminder",
+      "description": "Recurring monthly payment or savings reminder with notification schedule",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Reminder title"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["PAYMENT", "SAVINGS"],
+          "description": "Payment due or savings goal reminder"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Expected payment or savings amount"
+        },
+        "dayOfMonth": {
+          "type": "integer",
+          "description": "Day of month (1-31)"
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "Optional category label"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether notifications are active"
+        },
+        "notifyDaysBefore": {
+          "type": "integer",
+          "description": "Lead days before due day (0-14)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "kind",
+        "amount",
+        "dayOfMonth",
+        "categoryName",
+        "enabled",
+        "notifyDaysBefore",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile preferences"
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/BankAccount" },
+      "description": "User bank accounts and cash wallets"
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ExpenseCategory" },
+      "description": "User customizable categories and monthly budgets"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/TransactionRecord" },
+      "description": "User expenses, incoming transfers/income, and account transfers"
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/PaymentReminder" },
+      "description": "User monthly payment and savings reminders"
+    }
+  }
+}
